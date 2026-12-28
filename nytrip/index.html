@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf6ec">
+<meta name="robots" content="noindex">
+<meta name="description" content="Tentative New York City plan for Tue Dec 29 and Wed Dec 30, with route maps.">
+<title>New York | Dec 29 and 30</title>
+<style>
+:root{color-scheme:light;--snow:#fbf6ec;--paper:#fff;--ink:#14281d;--muted:#55665b;--line:#e6dcc8;--line-2:#d8ccb2;--green:#1d5a3a;--red:#b4232f;--gold:#d9a521;--red-soft:#fbe9ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--snow);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+background-image:radial-gradient(ellipse 60% 40% at 8% -5%,#f6dfe0 0%,transparent 70%),radial-gradient(ellipse 55% 40% at 95% 0%,#dcebdf 0%,transparent 70%);background-repeat:no-repeat}
+.garland{height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 22px,var(--gold) 22px 30px,var(--green) 30px 52px,var(--gold) 52px 60px)}
+.wrap{width:min(760px,calc(100% - 28px));margin:auto;padding-bottom:40px}
+h1{font:700 clamp(2rem,9vw,3.2rem)/1.05 "Iowan Old Style",Palatino,Georgia,serif;letter-spacing:-.03em;color:var(--green);margin:26px 0 10px}
+h1 em{color:var(--red)}
+.lead{color:var(--muted);margin:0 0 16px}
+.tabs{display:flex;gap:8px;position:sticky;top:0;z-index:5;background:var(--snow);padding:8px 0}
+.tabs button{flex:1;height:46px;border:1.5px solid var(--green);border-radius:999px;background:var(--paper);color:var(--green);font:inherit;font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+#wrap{position:relative;height:56vh;min-height:340px;border-radius:18px;overflow:hidden;background:#ddd;border:1px solid var(--line-2);touch-action:none}
+svg{width:100%;height:100%;display:block}
+.zb{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.zb button{border:0;border-radius:10px;background:#fff;color:var(--ink);font-size:22px;width:42px;height:42px;box-shadow:0 1px 4px #0005}
+.attr{position:absolute;left:0;bottom:0;font-size:10px;background:#fffd;color:#333;padding:1px 6px}
+.attr a{color:#333;font-weight:400}
+#card{margin:10px 0;padding:12px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--line);min-height:58px}
+a{color:var(--red);font-weight:700;text-underline-offset:3px}
+ol{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:30px 78px 1fr;gap:10px;padding:12px 4px;border-top:1px dashed var(--line-2);align-items:start;cursor:pointer}
+.n{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:.85rem;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 4px #0004}
+.n.maybe{background:#fff;color:var(--red);border:2px dashed var(--red)}
+.n.plain{background:#fff;color:var(--muted);border:2px solid var(--line-2);box-shadow:none}
+.tm{color:var(--red);font-weight:800;font-size:.9rem}
+.nt{display:block;color:var(--muted);font-size:.9rem}
+.btn{display:inline-block;margin:14px 0 4px;padding:12px 18px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-weight:800}
+.note{margin-top:20px;padding:14px 18px;border-left:4px solid var(--red);background:var(--red-soft);border-radius:0 14px 14px 0;font-size:.92rem}
+.foot{color:var(--muted);font-size:.8rem;margin-top:24px}
+.back{display:block;padding:14px 0 0;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+</style></head><body>
+<div class="garland"></div>
+<div class="wrap">
+<span class="back">New York · Tue Dec 29 and Wed Dec 30</span>
+<h1>Two days in <em>New York</em></h1>
+<p class="lead">A suggested route with one map per day. Tap a numbered stop for details and directions.</p>
+<div class="tabs"><button id="b0" class="on">Tue Dec 29</button><button id="b1">Wed Dec 30</button></div>
+<div id="wrap"><svg id="s"></svg><div class="zb"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div><div class="attr">Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div></div>
+<div id="card">Tap a numbered stop for details.</div>
+<ol id="list"></ol>
+<a class="btn" id="full" target="_blank" rel="noopener">Open the day in Google Maps (walking)</a>
+<div class="note" id="dnote"></div>
+<p class="foot">Map data © OpenStreetMap contributors (ODbL).</p>
+</div>
+<script>
+const META={tue:{z:16,wx:4940093.778631111,wy:6304917.276137435,w:1006,h:643},wed:{z:15,wx:2469835.8154666666,wy:3152192.5150564816,w:764,h:2022}};
+const DAYS=[
+{k:"tue",note:"Grand Central's holiday train show is free and open until 7:30 PM. Hours for all stops can change over the holidays, so check each venue before you go.",stops:[
+{n:"Summit One Vanderbilt",t:"Stop 1",la:40.7527,lo:-73.9785,q:"Summit One Vanderbilt"},
+{n:"Grand Central and holiday train show",t:"Stop 2",la:40.7527,lo:-73.9772,q:"Grand Central Terminal"},
+{n:"Saks light show and Rockefeller tree",t:"Stop 3",la:40.7587,lo:-73.9772,q:"Rockefeller Center Christmas Tree"},
+{n:"Radio City giant ornaments",t:"Stop 4",la:40.7600,lo:-73.9800,q:"Radio City Music Hall"},
+{n:"Times Square",t:"Stop 5",la:40.7580,lo:-73.9855,q:"Times Square"}]},
+{k:"wed",note:"A suggested order only. Hours for all stops can change over the holidays, so check each venue before you go.",stops:[
+{n:"Central Park, south end",t:"Stop 1",la:40.7681,lo:-73.9760,q:"Central Park South Pond"},
+{n:"Hudson Yards",t:"Stop 2",la:40.7538,lo:-74.0021,q:"Hudson Yards"},
+{n:"Balloon Museum, 96 South St",t:"Stop 3",la:40.7072,lo:-74.0033,q:"96 South St New York"}]}];
+DAYS.forEach(d=>{let c=0;d.stops.forEach(s=>{if(!s.plain)s.num=++c});d.map=d.stops.filter(s=>!s.plain)});
+const NS="http://www.w3.org/2000/svg",svg=document.getElementById("s");
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const wp=(la,lo,z)=>{const n=256*2**z;return[(lo+180)/360*n,(0.5-Math.log(Math.tan(Math.PI/4+la*Math.PI/360))/(2*Math.PI))*n]};
+let day=0,sel=-1,view,maxw;
+const g=encodeURIComponent,gm=(a,b)=>`https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${g(a)}&destination=${g(b)}`;
+const pos=(s,d)=>{const M=META[d.k],p=wp(s.la,s.lo,M.z);return[p[0]-M.wx,p[1]-M.wy]};
+function render(){
+ const d=DAYS[day],M=META[d.k];svg.innerHTML="";
+ el("image",{href:d.k+".jpg",x:0,y:0,width:M.w,height:M.h});
+ const k=M.w/view.w,s=1/Math.sqrt(k),S=d.map,P=S.map(x=>pos(x,d));
+ for(let i=0;i<P.length-1;i++){const [x1,y1]=P[i],[x2,y2]=P[i+1],dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<1)continue;
+  const ux=dx/L,uy=dy/L,a=18*s,bx=x2-ux*a,by=y2-uy*a,sx=x1+ux*a,sy=y1+uy*a;if(L<2*a+4)continue;
+  el("line",{x1:sx,y1:sy,x2:bx-ux*8*s,y2:by-uy*8*s,stroke:"#b4232f","stroke-width":5*s,"stroke-linecap":"round",opacity:.9});
+  el("polygon",{points:`${bx},${by} ${bx-ux*14*s-uy*8*s},${by-uy*14*s+ux*8*s} ${bx-ux*14*s+uy*8*s},${by-uy*14*s-ux*8*s}`,fill:"#b4232f"});}
+ S.forEach((x,i)=>{const [px,py]=P[i],gg=el("g",{transform:`translate(${px},${py}) scale(${s*(sel==x.num?1.25:1)})`,style:"cursor:pointer"});
+  el("circle",{r:15,fill:x.maybe?"#fff":"#b4232f",stroke:x.maybe?"#b4232f":"#fff","stroke-width":3,"stroke-dasharray":x.maybe?"5 3":"none"},gg);
+  const t=el("text",{y:5.5,"text-anchor":"middle","font-size":16,"font-weight":700,fill:x.maybe?"#b4232f":"#fff",style:"pointer-events:none"},gg);t.textContent=x.num;
+  el("circle",{r:22,fill:"transparent"},gg);
+  gg.addEventListener("click",e=>{e.stopPropagation();pick(x.num)});
+  if(k>1.5||sel==x.num){const tx=el("text",{x:px+20*s,y:py-14*s,"font-size":13*s,"font-weight":600,fill:"#111",stroke:"#fff","stroke-width":3.5*s,"paint-order":"stroke",style:"pointer-events:none"});tx.textContent=x.n.split(",")[0]}});
+ svg.setAttribute("viewBox",`${view.x} ${view.y} ${view.w} ${view.h}`)}
+function fitAll(){const d=DAYS[day],M=META[d.k],r=svg.clientWidth/svg.clientHeight;
+ let w=M.w,h=w/r;if(h<M.h){h=M.h;w=h*r}
+ if(d.k=="wed"){h=M.h*.78;w=h*r;view={x:(M.w-w)/2,y:20,w,h}}else view={x:(M.w-w)/2,y:(M.h-h)/2,w,h};
+ maxw=w*1.3;render()}
+function pick(n){sel=n;const d=DAYS[day],x=d.map[n-1],prev=d.map[n-2];
+ document.getElementById("card").innerHTML=`<b>${n}. ${x.n}</b><br>${x.t}<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${g(x.q)}">Open in Google Maps</a>`+(prev?` · <a target="_blank" rel="noopener" href="${gm(prev.q,x.q)}">Walk from stop ${n-1}</a>`:"");
+ const [px,py]=pos(x,d),r=svg.clientWidth/svg.clientHeight,w=Math.min(view.w,520);view={x:px-w/2,y:py-w/r/2,w,h:w/r};render()}
+function list(){const d=DAYS[day];
+ document.getElementById("list").innerHTML=d.stops.map(x=>`<li class="row" ${x.plain?"":`data-i="${x.num}"`}><span class="n ${x.maybe?"maybe":""} ${x.plain?"plain":""}">${x.plain?"·":x.num}</span><span class="tm">${x.t}</span><span>${x.n}</span></li>`).join("");
+ const q=d.map.map(x=>x.q),mid=q.slice(1,-1);
+ document.getElementById("full").href=`https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${g(q[0])}&destination=${g(q[q.length-1])}&waypoints=${g(mid.join("|"))}`;
+ document.getElementById("dnote").textContent=d.note;
+ document.getElementById("card").textContent="Tap a numbered stop for details."}
+function setDay(i){day=i;sel=-1;b0.classList.toggle("on",i==0);b1.classList.toggle("on",i==1);list();fitAll()}
+b0.onclick=()=>setDay(0);b1.onclick=()=>setDay(1);
+document.getElementById("list").addEventListener("click",e=>{const r=e.target.closest(".row");if(r&&r.dataset.i){pick(+r.dataset.i);wrap.scrollIntoView({behavior:"smooth",block:"center"})}});
+function zoom(f,cx,cy){const nw=Math.max(150,Math.min(maxw,view.w/f));f=view.w/nw;view.x=cx-(cx-view.x)/f;view.y=cy-(cy-view.y)/f;view.h/=f;view.w=nw;render()}
+const ctr=()=>[view.x+view.w/2,view.y+view.h/2];zi.onclick=()=>zoom(1.6,...ctr());zo.onclick=()=>zoom(1/1.6,...ctr());
+const pt=new Map(),world=e=>{const r=svg.getBoundingClientRect();return[view.x+(e.clientX-r.left)/r.width*view.w,view.y+(e.clientY-r.top)/r.height*view.h]};
+svg.addEventListener("pointerdown",e=>{pt.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+svg.addEventListener("pointermove",e=>{const o=pt.get(e.pointerId);if(!o)return;const r=svg.getBoundingClientRect();
+ if(pt.size==1){view.x-=(e.clientX-o.x)/r.width*view.w;view.y-=(e.clientY-o.y)/r.width*view.w;pt.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.setAttribute("viewBox",`${view.x} ${view.y} ${view.w} ${view.h}`)}
+ else{const ids=[...pt.keys()],a=pt.get(ids[0]),b=pt.get(ids[1]),d0=Math.hypot(a.x-b.x,a.y-b.y);pt.set(e.pointerId,{x:e.clientX,y:e.clientY});const a2=pt.get(ids[0]),b2=pt.get(ids[1]),d1=Math.hypot(a2.x-b2.x,a2.y-b2.y);
+  if(d0>0){const c=world({clientX:(a2.x+b2.x)/2,clientY:(a2.y+b2.y)/2});zoom(d1/d0,c[0],c[1])}}});
+const up=e=>{if(pt.delete(e.pointerId))render()};svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+svg.addEventListener("wheel",e=>{e.preventDefault();const c=world(e);zoom(e.deltaY<0?1.2:1/1.2,c[0],c[1])},{passive:false});
+addEventListener("resize",fitAll);
+const wrap=document.getElementById("wrap");setDay(0);
+</script></body></html>
