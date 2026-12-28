@@ -63,7 +63,9 @@ const DAYS=[
 {k:"wed",note:"A suggested order only. Hours for all stops can change over the holidays, so check each venue before you go.",stops:[
 {n:"Central Park, south end",t:"Stop 1",la:40.7681,lo:-73.9760,q:"Central Park South Pond"},
 {n:"Hudson Yards",t:"Stop 2",la:40.7538,lo:-74.0021,q:"Hudson Yards"},
-{n:"Balloon Museum, 96 South St",t:"Stop 3",la:40.7072,lo:-74.0033,q:"96 South St New York"}]}];
+{n:"Balloon Museum, 96 South St",t:"Stop 3",la:40.7072,lo:-74.0033,q:"96 South St New York"},
+{n:"Patiala Indian Grill & Bar, 240 W 35th St",t:"Stop 4",la:40.7518,lo:-73.9916,q:"Patiala Indian Grill and Bar New York"},
+{n:"Penn Station",t:"Stop 5",la:40.7506,lo:-73.9935,q:"Penn Station New York"}]}];
 DAYS.forEach(d=>{let c=0;d.stops.forEach(s=>{if(!s.plain)s.num=++c});d.map=d.stops.filter(s=>!s.plain)});
 const NS="http://www.w3.org/2000/svg",svg=document.getElementById("s");
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
