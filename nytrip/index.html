@@ -42,11 +42,11 @@ ol{list-style:none;margin:0;padding:0}
 <div class="wrap">
 <span class="back">New York · Tue Dec 29 and Wed Dec 30</span>
 <h1>Two days in <em>New York</em></h1>
-<p class="lead">A suggested route with one map per day. Tap a numbered stop for details and directions.</p>
+<p class="lead">A suggested route with a map and timeline for each day. Tap a numbered stop for details and directions.</p>
 <div class="tabs"><button id="b0" class="on">Tue Dec 29</button><button id="b1">Wed Dec 30</button></div>
 <div id="wrap"><svg id="s"></svg><div class="zb"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div><div class="attr">Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div></div>
 <div id="card">Tap a numbered stop for details.</div>
-<ol id="list"></ol>
+<h2 style="margin:18px 0 4px;color:var(--green)">Timeline</h2><ol id="list"></ol>
 <a class="btn" id="full" target="_blank" rel="noopener">Open the day in Google Maps (walking)</a>
 <div class="note" id="dnote"></div>
 <p class="foot">Map data © OpenStreetMap contributors (ODbL).</p>
@@ -54,18 +54,22 @@ ol{list-style:none;margin:0;padding:0}
 <script>
 const META={tue:{z:16,wx:4940093.778631111,wy:6304917.276137435,w:1006,h:643},wed:{z:15,wx:2469835.8154666666,wy:3152192.5150564816,w:764,h:2022}};
 const DAYS=[
-{k:"tue",note:"Grand Central's holiday train show is free and open until 7:30 PM. Hours for all stops can change over the holidays, so check each venue before you go.",stops:[
-{n:"Summit One Vanderbilt",t:"Stop 1",la:40.7527,lo:-73.9785,q:"Summit One Vanderbilt"},
-{n:"Grand Central and holiday train show",t:"Stop 2",la:40.7527,lo:-73.9772,q:"Grand Central Terminal"},
-{n:"Saks light show and Rockefeller tree",t:"Stop 3",la:40.7587,lo:-73.9772,q:"Rockefeller Center Christmas Tree"},
-{n:"Radio City giant ornaments",t:"Stop 4",la:40.7600,lo:-73.9800,q:"Radio City Music Hall"},
-{n:"Times Square",t:"Stop 5",la:40.7580,lo:-73.9855,q:"Times Square"}]},
-{k:"wed",note:"A suggested order only. Hours for all stops can change over the holidays, so check each venue before you go.",stops:[
-{n:"Central Park, south end",t:"Stop 1",la:40.7681,lo:-73.9760,q:"Central Park South Pond"},
-{n:"Hudson Yards",t:"Stop 2",la:40.7538,lo:-74.0021,q:"Hudson Yards"},
-{n:"Balloon Museum, 96 South St",t:"Stop 3",la:40.7072,lo:-74.0033,q:"96 South St New York"},
-{n:"Patiala Indian Grill & Bar, 240 W 35th St",t:"Stop 4",la:40.7518,lo:-73.9916,q:"Patiala Indian Grill and Bar New York"},
-{n:"Penn Station",t:"Stop 5",la:40.7506,lo:-73.9935,q:"Penn Station New York"}]}];
+{k:"tue",note:"Hours and ticket rules change over the holidays, so check each venue's site before you go. Grand Central's holiday train show is free and open until 7:30 PM.",stops:[
+{n:"Penn Station",t:"11:00 AM",d:"Arrive in Manhattan. Start of the day.",la:40.7506,lo:-73.9935,q:"Penn Station New York"},
+{n:"Lunch near Bryant Park",t:"12:00 PM",d:"Easy lunch and a break before heading up to the observation deck.",plain:1,u:"https://www.google.com/maps/search/?api=1&query=Bryant+Park+New+York",ul:"Bryant Park"},
+{n:"Summit One Vanderbilt",t:"1:30 PM",d:"Sky-high observation experience across from Grand Central. Stay until dark, about 5:00 PM.",la:40.7527,lo:-73.9785,q:"Summit One Vanderbilt",u:"https://summitov.com"},
+{n:"Grand Central and holiday train show",t:"5:00 PM",d:"Free holiday train show in the terminal, open until 7:30 PM.",la:40.7527,lo:-73.9772,q:"Grand Central Terminal",u:"https://www.grandcentralterminal.com"},
+{n:"Saks light show and Rockefeller tree",t:"5:30 PM",d:"The Saks Fifth Avenue holiday light show, then the big tree at Rockefeller Center.",la:40.7587,lo:-73.9772,q:"Rockefeller Center Christmas Tree",u:"https://www.rockefellercenter.com"},
+{n:"Radio City giant ornaments",t:"6:00 PM",d:"The giant ornaments along the Avenue of the Americas outside Radio City.",la:40.7600,lo:-73.9800,q:"Radio City Music Hall",u:"https://www.rockefellercenter.com/attractions/radio-city-music-hall/"},
+{n:"Times Square and dinner",t:"6:20 PM",d:"Lights, crowds and dinner nearby.",la:40.7580,lo:-73.9855,q:"Times Square",u:"https://www.timessquarenyc.org"}]},
+{k:"wed",note:"Hours and ticket rules change over the holidays, so check each venue's site before you go. Hudson Yards is optional and can be skipped to keep the day relaxed.",stops:[
+{n:"Central Park, south end",t:"10:00 AM",d:"Stroll around the pond and the southern end of the park.",la:40.7681,lo:-73.9760,q:"Central Park South Pond",u:"https://www.centralparknyc.org"},
+{n:"Lunch and rest",t:"12:30 PM",d:"Midday break.",plain:1},
+{n:"Hudson Yards (optional)",t:"2:00 PM",d:"Shops, the Vessel area and the Hudson Yards plaza.",la:40.7538,lo:-74.0021,q:"Hudson Yards",maybe:1,u:"https://www.hudsonyardsnewyork.com"},
+{n:"Head to the Seaport",t:"3:15 PM",d:"Travel downtown.",plain:1},
+{n:"Balloon Museum, 96 South St",t:"4:15 PM",d:"Immersive balloon art installation at the Seaport. Plan on about two hours, out by 6:15.",la:40.7072,lo:-74.0033,q:"96 South St New York",u:"https://www.google.com/maps/search/?api=1&query=96+South+St+New+York",ul:"Map"},
+{n:"Patiala Indian Grill & Bar, 240 W 35th St",t:"7:30 PM",d:"Indian dinner a few blocks from Penn Station.",la:40.7518,lo:-73.9916,q:"Patiala Indian Grill and Bar New York"},
+{n:"Penn Station",t:"After dinner",d:"Final stop of the day.",la:40.7506,lo:-73.9935,q:"Penn Station New York"}]}];
 DAYS.forEach(d=>{let c=0;d.stops.forEach(s=>{if(!s.plain)s.num=++c});d.map=d.stops.filter(s=>!s.plain)});
 const NS="http://www.w3.org/2000/svg",svg=document.getElementById("s");
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
@@ -96,7 +100,8 @@ function pick(n){sel=n;const d=DAYS[day],x=d.map[n-1],prev=d.map[n-2];
  document.getElementById("card").innerHTML=`<b>${n}. ${x.n}</b><br>${x.t}<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${g(x.q)}">Open in Google Maps</a>`+(prev?` · <a target="_blank" rel="noopener" href="${gm(prev.q,x.q)}">Walk from stop ${n-1}</a>`:"");
  const [px,py]=pos(x,d),r=svg.clientWidth/svg.clientHeight,w=Math.min(view.w,520);view={x:px-w/2,y:py-w/r/2,w,h:w/r};render()}
 function list(){const d=DAYS[day];
- document.getElementById("list").innerHTML=d.stops.map(x=>`<li class="row" ${x.plain?"":`data-i="${x.num}"`}><span class="n ${x.maybe?"maybe":""} ${x.plain?"plain":""}">${x.plain?"·":x.num}</span><span class="tm">${x.t}</span><span>${x.n}</span></li>`).join("");
+ document.getElementById("list").innerHTML=d.stops.map(x=>{const link=x.u?`<a target="_blank" rel="noopener" href="${x.u}">${x.ul||"Website"}</a> · `:"";const map=x.q?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${g(x.q)}">Map</a>`:"";
+ return `<li class="row" ${x.plain?"":`data-i="${x.num}"`}><span class="n ${x.maybe?"maybe":""} ${x.plain?"plain":""}">${x.plain?"·":x.num}</span><span class="tm">${x.t}</span><span><b>${x.n}</b><span class="nt">${x.d}</span>${x.plain&&x.u?`<span class="nt"><a target="_blank" rel="noopener" href="${x.u}">${x.ul}</a></span>`:""}${x.plain?"":`<span class="nt">${link}${map}</span>`}</span></li>`}).join("");
  const q=d.map.map(x=>x.q),mid=q.slice(1,-1);
  document.getElementById("full").href=`https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${g(q[0])}&destination=${g(q[q.length-1])}&waypoints=${g(mid.join("|"))}`;
  document.getElementById("dnote").textContent=d.note;
